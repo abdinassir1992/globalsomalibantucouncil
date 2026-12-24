@@ -1,1409 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Global Somali Bantu Council (GSBC)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Global Somali Bantu Council (GSBC) – the official umbrella body for Somali Bantu communities worldwide. Unity • Justice • Dignity." />
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #164b7a;         /* main navy */
-      --primary-light: #1f6fb0;
-      --accent: #d08700;          /* gold accent */
-      --bg-page: #f3f4f6;
-      --bg-section: #ffffff;
-      --border-subtle: #e5e7eb;
-      --text-main: #111827;
-      --text-muted: #4b5563;
-      --max-width: 1120px;
-      --radius-lg: 10px;
-      --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-page);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; height: auto; display: block; }
-
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header & Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #10375c;
-      color: #ffffff;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.2);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 0;
-      gap: 1rem;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .logo-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      background: #f9fafb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #10375c;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .nav-title {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-title span:first-child {
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .nav-title span:last-child {
-      font-size: 0.75rem;
-      opacity: 0.9;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a {
-      padding: 0.35rem 0.55rem;
-      border-radius: 999px;
-      color: #e5e7eb;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      background: rgba(243, 244, 246, 0.2);
-    }
-
-    .nav-cta {
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: #f9fafb;
-      color: #10375c !important;
-      font-weight: 600;
-      border: 1px solid rgba(15, 23, 42, 0.15);
-    }
-
-    .nav-toggle {
-      display: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: #ffffff;
-    }
-
-    /* Hero */
-    .hero {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 2.3rem 0 2.2rem 0;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.05fr);
-      gap: 2.2rem;
-      align-items: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.18rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-eyebrow strong {
-      font-weight: 600;
-      color: #10375c;
-    }
-
-    .flags {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-    }
-
-    .flags img {
-      height: 16px;
-      width: auto;
-      border-radius: 3px;
-      border: 1px solid #d1d5db;
-    }
-
-    .hero-logo-banner {
-      max-width: 370px;
-      margin-bottom: 1rem;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-    }
-
-    .hero-title {
-      font-size: clamp(1.9rem, 3vw, 2.4rem);
-      line-height: 1.2;
-      margin: 0 0 0.6rem 0;
-      color: #102a43;
-    }
-
-    .hero-subtitle {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-text {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .hero-text-translation {
-      font-size: 0.88rem;
-      color: #374151;
-      font-style: italic;
-      background: #f3f4f6;
-      border-radius: 8px;
-      padding: 0.65rem 0.75rem;
-      border-left: 3px solid var(--accent);
-      margin-bottom: 1.15rem;
-    }
-
-    .hero-text-translation strong {
-      font-style: normal;
-      color: #92400e;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.6rem 1.05rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: #0b3158;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-light);
-      border-color: #1d4f82;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      border-color: #d1d5db;
-      color: #111827;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary);
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .stat { min-width: 110px; }
-
-    .stat-number {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #102a43;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* Hero Card */
-    .hero-card {
-      border-radius: 10px;
-      background: #f9fafb;
-      padding: 1.1rem 1.1rem 1rem 1.1rem;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .hero-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-badge {
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.7rem;
-      color: #1f2937;
-      font-weight: 600;
-    }
-
-    .hero-pill {
-      font-size: 0.7rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: #e5f2ff;
-      color: #1e40af;
-    }
-
-    .org-chart-preview {
-      background: linear-gradient(135deg, #164b7a 0%, #1d72b8 40%, #fbbf24 100%);
-      border-radius: 8px;
-      padding: 0.7rem;
-      color: #ffffff;
-      margin-bottom: 0.7rem;
-    }
-
-    .org-chart-preview h3 {
-      margin: 0 0 0.3rem 0;
-      font-size: 0.95rem;
-    }
-
-    .org-chart-preview p {
-      margin: 0;
-      font-size: 0.8rem;
-      max-width: 15rem;
-    }
-
-    .hero-card-list {
-      list-style: none;
-      margin: 0;
-      padding: 0.3rem 0 0.4rem 0;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .hero-card-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.4rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--accent);
-      margin-top: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .hero-card-footer {
-      margin-top: 0.4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .hero-label {
-      font-weight: 600;
-      color: #111827;
-      font-size: 0.78rem;
-    }
-
-    /* Sections */
-    section {
-      padding: 2.4rem 0;
-    }
-
-    .section-header {
-      max-width: 720px;
-      margin-bottom: 1.6rem;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #1d4f82;
-      margin-bottom: 0.25rem;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      margin: 0 0 0.4rem 0;
-      color: #102a43;
-    }
-
-    .section-subtitle {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .block {
-      background: var(--bg-section);
-      border-radius: var(--radius-lg);
-      padding: 1.3rem 1.3rem;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .two-column {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
-      gap: 1.6rem;
-      align-items: flex-start;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 1rem 1.1rem;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .card-title {
-      margin: 0 0 0.5rem 0;
-      font-size: 1.02rem;
-      color: #102a43;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0 0 0.55rem 0;
-    }
-
-    .bullet-list {
-      padding-left: 1.1rem;
-      margin: 0.4rem 0 0 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .bullet-list li { margin-bottom: 0.25rem; }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      background: #e5f2ff;
-      color: #102a43;
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.9rem;
-      margin-top: 1rem;
-    }
-
-    .value-item {
-      border-radius: 8px;
-      padding: 0.7rem 0.8rem;
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .value-item strong {
-      display: block;
-      margin-bottom: 0.25rem;
-      color: #102a43;
-    }
-
-    .programs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .program-card h3 {
-      font-size: 1rem;
-      margin-top: 0;
-      margin-bottom: 0.3rem;
-      color: #102a43;
-    }
-
-    .program-card h4 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin: 0 0 0.5rem 0;
-      color: var(--text-muted);
-    }
-
-    .program-card ul {
-      padding-left: 1.1rem;
-      margin: 0.4rem 0 0 0;
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .leadership-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      font-size: 0.88rem;
-    }
-
-    .leader-card {
-      border-radius: 8px;
-      padding: 0.7rem 0.85rem;
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .leader-role {
-      font-weight: 600;
-      color: #102a43;
-      margin-bottom: 0.15rem;
-    }
-
-    .leader-name {
-      font-weight: 500;
-      margin-bottom: 0.05rem;
-      color: var(--text-main);
-    }
-
-    .leader-location {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .regions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      font-size: 0.9rem;
-    }
-
-    .regions-card h3 {
-      margin-top: 0;
-      margin-bottom: 0.4rem;
-      color: #102a43;
-      font-size: 0.98rem;
-    }
-
-    .regions-card ul {
-      padding-left: 1.1rem;
-      margin: 0.2rem 0 0 0;
-      color: var(--text-muted);
-    }
-
-    .involved-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
-      gap: 1.3rem;
-      align-items: flex-start;
-    }
-
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 0.4rem 0 0 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.4rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .check-icon {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      border: 2px solid #16a34a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-      color: #15803d;
-      background: #ecfdf3;
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
-      gap: 1.3rem;
-      align-items: flex-start;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.7rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 0.13rem;
-      color: var(--text-main);
-    }
-
-    input[type="text"],
-    input[type="email"],
-    textarea {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      padding: 0.55rem 0.7rem;
-      font-size: 0.88rem;
-      font-family: inherit;
-      resize: vertical;
-      min-height: 40px;
-    }
-
-    textarea { min-height: 110px; }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.1);
-    }
-
-    .form-note {
-      margin-top: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .contact-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0 0 0.45rem 0;
-    }
-
-    .contact-info {
-      margin-top: 0.6rem;
-      font-size: 0.9rem;
-    }
-
-    .contact-info strong {
-      display: inline-block;
-      min-width: 3.7rem;
-    }
-
-    footer {
-      border-top: 1px solid #d1d5db;
-      padding: 1rem 0 1.2rem 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: #ffffff;
-      margin-top: 1.5rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-    }
-
-    .footer-domain {
-      font-weight: 500;
-      color: #102a43;
-    }
-
-    @media (max-width: 880px) {
-      .hero-inner,
-      .two-column,
-      .involved-layout,
-      .contact-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .hero-inner { gap: 1.8rem; }
-      .hero-card { order: -1; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 52px;
-        left: 0;
-        right: 0;
-        background: #10375c;
-        border-top: 1px solid rgba(15, 23, 42, 0.2);
-        padding: 0.5rem 1.25rem 0.7rem 1.25rem;
-        flex-wrap: wrap;
-      }
-
-      .nav-links.show { display: flex; }
-      .nav-toggle { display: block; }
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding-top: 1.7rem; }
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Global Somali Bantu Council (GSBC)</title>
+<meta name="description" content="The Global Somali Bantu Council (GSBC) is the official umbrella body for Somali Bantu communities worldwide — unity, justice, and dignity across Somalia, refugee camps, and the diaspora." />
+<meta name="theme-color" content="#0a1628" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1628'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23d4a017'%3E★%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Global Somali Bantu Council (GSBC)" />
+<meta property="og:description" content="The official umbrella body for Somali Bantu communities worldwide. Unity • Justice • Dignity." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://globalsomalibantucouncil.com/" />
+<style>
+:root{--navy:#0a1628;--navy2:#10233f;--gold:#d4a017;--gold2:#f0c94a;--ink:#16233a;--muted:#52637a;--line:#e2e8f2;--bg:#f6f8fc;--r:20px;--max:1160px;--pad:clamp(16px,3.2vw,28px)}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max),calc(100% - var(--pad)*2));margin:0 auto}
+.gold-strip{height:6px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+header{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.96);backdrop-filter:blur(12px);color:#fff}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:50px;height:50px;border-radius:999px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:24px;background:var(--navy2)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:15px} .brand-text small{font-size:12px;color:rgba(255,255,255,.65);margin-top:3px}
+nav.desktop{display:none;gap:6px;align-items:center}
+nav.desktop a{padding:9px 12px;border-radius:999px;font-weight:800;font-size:13px;color:rgba(255,255,255,.88)}
+nav.desktop a:hover{background:rgba(212,160,23,.18);color:#fff}
+.nav-cta{background:var(--gold)!important;color:#111!important}
+.menu-btn{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.25);background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff}
+.backdrop{position:fixed;inset:0;background:rgba(4,10,20,.55);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(340px,88vw);background:var(--navy);color:#fff;transform:translateX(110%);transition:.22s;z-index:70;display:flex;flex-direction:column;padding:16px}
+.drawer.open{transform:translateX(0)} .backdrop.open{opacity:1;pointer-events:auto}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15)}
+.drawer-nav{display:grid;gap:10px;padding:14px 0}
+.drawer-nav a{padding:13px;border-radius:15px;background:rgba(255,255,255,.07);font-weight:900}
+.drawer-nav a.cta{background:var(--gold);color:#111}
+.drawer-note{margin-top:auto;color:rgba(255,255,255,.65);font-size:13px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;line-height:1.6}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(212,160,23,.28),transparent 55%),linear-gradient(165deg,var(--navy) 0%,var(--navy2) 70%,#16305a 100%);color:#fff;padding:58px 0 66px}
+.hero .star{position:absolute;right:-24px;top:-46px;font-size:330px;line-height:1;color:rgba(212,160,23,.13);pointer-events:none}
+.badge{display:inline-flex;gap:9px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,160,23,.55);color:var(--gold2);font-weight:900;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+h1{margin:18px 0 12px;font-size:clamp(30px,4.6vw,52px);line-height:1.07;letter-spacing:-.6px;max-width:16ch}
+h1 .gold{color:var(--gold2)}
+.lead{margin:0;color:rgba(255,255,255,.86);font-size:17px;line-height:1.65;max-width:62ch}
+.somali{margin-top:14px;color:rgba(255,255,255,.68);font-size:14.5px;line-height:1.65;max-width:62ch;font-style:italic}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{padding:13px 20px;border-radius:999px;font-weight:900;display:inline-flex;align-items:center;transition:.15s;border:none;cursor:pointer;font:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;box-shadow:0 14px 32px rgba(212,160,23,.35)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:760px}
+.stat{border:1px solid rgba(212,160,23,.35);background:rgba(255,255,255,.05);border-radius:18px;padding:16px}
+.stat b{font-size:26px;color:var(--gold2);display:block}
+.stat span{font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.45;display:block;margin-top:4px}
+section{padding:56px 0;scroll-margin-top:84px}
+.eyebrow{color:#9a7208;font-weight:1000;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.section-head{margin-bottom:20px}
+.section-head h2{margin:6px 0 8px;font-size:29px;letter-spacing:-.4px;color:var(--navy)}
+.section-head p{margin:0;color:var(--muted);line-height:1.65;max-width:80ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 26px rgba(10,22,40,.06);transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#e8d391}
+.card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#fdf3d7;margin-bottom:12px}
+.card h4{margin:0 0 7px;font-size:16px;color:var(--navy)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.65}
+.card p{margin:0} .card ul{margin:10px 0 0;padding-left:18px}
+.values{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.values span{padding:8px 15px;border-radius:999px;background:var(--navy);color:var(--gold2);font-weight:900;font-size:13px}
+.leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.leader{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:16px}
+.leader:nth-child(-n+2){background:var(--navy);border-color:var(--navy)}
+.leader:nth-child(-n+2) .name{color:#fff} .leader:nth-child(-n+2) .role{color:var(--gold2)}
+.role{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:#9a7208;font-weight:1000;line-height:1.5}
+.name{margin-top:6px;font-weight:1000;font-size:15.5px;color:var(--navy)}
+.place{margin-top:3px;font-size:12.5px;color:var(--muted)}
+.org-img{width:100%;border-radius:22px;border:5px solid #fff;box-shadow:0 16px 44px rgba(10,22,40,.16);display:block;margin-top:18px}
+.band{background:linear-gradient(120deg,var(--navy),#16305a);color:#fff;border-radius:26px;padding:34px;border:1px solid rgba(212,160,23,.4)}
+.band h2{margin:0 0 8px;font-size:26px} .band p,.band li{color:rgba(255,255,255,.85);line-height:1.65}
+.band ul{padding-left:18px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.info p{margin:0;color:var(--muted);line-height:1.9} .info b{color:var(--navy)} .info a{color:#9a7208;font-weight:800}
+label{display:grid;gap:6px;margin-bottom:12px;font-weight:900;font-size:13px;color:var(--navy)}
+input,textarea{width:100%;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:#fbfcfe;color:var(--ink);outline:none;font:inherit}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.2)}
+textarea{min-height:118px;resize:vertical}
+.hint{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:10px}
+footer{background:var(--navy);color:#fff;padding:34px 0 26px}
+.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer .small{color:rgba(255,255,255,.68);font-size:13px;margin-top:5px;line-height:1.6}
+.copyright{border-top:1px solid rgba(212,160,23,.3);margin-top:20px;padding-top:16px;color:rgba(255,255,255,.6);font-size:13px}
+@media(min-width:980px){nav.desktop{display:flex}.menu-btn{display:none}}
+@media(max-width:979px){.grid3,.grid2,.contact-grid{grid-template-columns:1fr}.leaders{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.leaders{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<div class="page">
-  <!-- Header -->
-  <header>
-    <div class="container">
-      <div class="nav">
-        <div class="nav-left">
-          <div class="logo-circle">GS</div>
-          <div class="nav-title">
-            <span>GSBC</span>
-            <span>Global Somali Bantu Council</span>
-          </div>
-        </div>
-        <nav>
-          <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-            ☰
-          </div>
-          <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#mission">Mission</a>
-            <a href="#programs">Programs</a>
-            <a href="#leadership">Leadership</a>
-            <a href="#regions">Regions</a>
-            <a href="#get-involved">Get Involved</a>
-            <a href="#contact" class="nav-cta">Contact</a>
-          </div>
-        </nav>
-      </div>
+<div class="gold-strip"></div>
+<header><div class="container header-inner">
+  <a class="brand" href="#top"><div class="mark">★</div>
+  <div class="brand-text"><b>Global Somali Bantu Council</b><small>GSBC • Unity • Justice • Dignity</small></div></a>
+  <nav class="desktop">
+    <a href="#about">About</a><a href="#mission">Mission</a><a href="#programs">Programs</a>
+    <a href="#leadership">Leadership</a><a href="#regions">Regions</a><a href="#get-involved">Get Involved</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+  <button class="menu-btn" id="openMenu" aria-label="Open menu" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div></header>
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-top"><div class="brand"><div class="mark" style="width:42px;height:42px;font-size:20px">★</div>
+  <div class="brand-text"><b>GSBC</b><small>Global Somali Bantu Council</small></div></div>
+  <button class="menu-btn" id="closeMenu" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button></div>
+  <nav class="drawer-nav">
+    <a href="#about" class="close-on-click">About</a><a href="#mission" class="close-on-click">Mission</a>
+    <a href="#programs" class="close-on-click">Programs</a><a href="#leadership" class="close-on-click">Leadership</a>
+    <a href="#regions" class="close-on-click">Regions</a><a href="#get-involved" class="close-on-click">Get Involved</a>
+    <a href="#contact" class="close-on-click cta">Contact</a>
+  </nav>
+  <div class="drawer-note">Unity • Justice • Dignity<br/><a href="tel:+14146291963" style="font-weight:900;color:var(--gold2)">+1 (414) 629-1963</a></div>
+</aside>
+
+<main id="top" class="hero"><div class="star">★</div><div class="container">
+  <span class="badge">★ Unity • Justice • Dignity</span>
+  <h1>Global Somali Bantu <span class="gold">Council</span> (GSBC)</h1>
+  <p class="lead">The official umbrella body for Somali Bantu communities worldwide. GSBC connects Somali Bantu councils, elders, youth, and partners across continents to defend rights, protect identity, and build a better future for our people in Somalia, in refugee camps, and in the diaspora.</p>
+  <p class="somali">Af Maay / Af Soomaali: Golaha Caalamiga ah ee reer Bantu Soomaalida waa hay’adda mideysa hoggaanka, culimada, dhalinyarada iyo haweenka, si loo ilaaliyo karaamada iyo codka bulshada.</p>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="#contact">Join / Register a Council</a>
+    <a class="btn btn-ghost" href="#leadership">View Leadership Structure</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>20+</b><span>Countries represented</span></div>
+    <div class="stat"><b>100K+</b><span>Community members reached</span></div>
+    <div class="stat"><b>3</b><span>Core pillars: Advocacy • Development • Culture</span></div>
+  </div>
+</div></main>
+
+<section id="about"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ About</div><h2>Who We Are &amp; Our Story</h2>
+  <p>A non-partisan, community-rooted umbrella council bringing together Somali Bantu leaders from cities, states, and countries around the world.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="icon">🌍</div><h4>Who We Are</h4>
+      <p>The Global Somali Bantu Council (GSBC) is a non-partisan, community-rooted umbrella council that brings together Somali Bantu leaders from different cities, states, and countries. We work with local organizations, mosques, youth groups, and elders’ committees to ensure Somali Bantu voices are respected and represented in every space where decisions are made.</p></div>
+    <div class="card"><div class="icon">📜</div><h4>Our Story</h4>
+      <p>Somali Bantu communities have a long history of resilience in the face of discrimination, conflict, and displacement. From the river valleys of southern Somalia to refugee camps in Kenya and resettlement cities around the world, our people have protected their culture, language, and faith. GSBC was created when community leaders and activists recognized the need for a united global platform to speak with one voice, coordinate efforts, and support each other across borders.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="icon">🗣️</div><h4>Waxaan uga jeednaa</h4>
+    <p>GSBC waa gole caalami ah oo mideeya hoggaanka reer Bantu Soomaalida. Ujeeddadeennu waa:</p>
+    <ul><li>In la mideeyo codka iyo hoggaanka bulshada.</li>
+    <li>In la difaaco xuquuqda, karaamada, iyo badqabka bulshada meel kasta oo ay joogaan.</li>
+    <li>In dhalinyarada iyo haweenka loo abuuro fursado hoggaamineed iyo waxbarasho.</li>
+    <li>In la ilaaliyo luqadda, dhaqanka, iyo taariikhda reer Bantu.</li></ul></div>
+</div></section>
+
+<section id="mission" style="padding-top:8px"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ Mission, Vision &amp; Values</div><h2>Our Direction</h2>
+  <p>GSBC is guided by a clear mission and a hopeful vision rooted in our culture, faith, and shared struggle for justice and dignity.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="icon">🎯</div><h4>Our Mission</h4>
+      <p>To unite Somali Bantu communities globally, advocate for their rights, and build sustainable pathways to education, economic opportunity, and meaningful participation in every society where we live.</p></div>
+    <div class="card"><div class="icon">🌟</div><h4>Our Vision</h4>
+      <p>A world where Somali Bantu people live in safety and prosperity, proudly visible, fully recognized as equal citizens or residents, while preserving their culture, language, and identity.</p></div>
+  </div>
+  <div class="values"><span>Unity</span><span>Justice</span><span>Service</span><span>Accountability</span><span>Culture &amp; Faith</span></div>
+  <div class="grid3">
+    <div class="card"><h4>Unity</h4><p>We stand together across borders, clans, and generations.</p></div>
+    <div class="card"><h4>Justice</h4><p>We speak clearly against racism, discrimination, and exploitation.</p></div>
+    <div class="card"><h4>Service</h4><p>Leadership means humility and service to the people.</p></div>
+    <div class="card"><h4>Accountability</h4><p>We strive for transparent, responsible governance and finances.</p></div>
+    <div class="card"><h4>Culture &amp; Faith</h4><p>We honor our traditions and Islamic values while embracing positive change.</p></div>
+  </div>
+</div></section>
+
+<section id="programs" style="padding-top:8px"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ Programs</div><h2>Programs &amp; Departments</h2>
+  <p>GSBC organizes its work through key departments that respond to real needs identified by communities in Somalia, refugee camps, and the diaspora.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="icon">🎓</div><h4>Education &amp; Youth Leadership</h4>
+      <p>Supporting students and young leaders through mentorship, community schools, and connections to scholarships and vocational training.</p>
+      <ul><li>Youth leadership trainings and conferences.</li><li>Support for school enrollment, translation, and interpretation.</li><li>Partnerships with schools, colleges, and training centers.</li></ul></div>
+    <div class="card"><div class="icon">⚖️</div><h4>Human Rights &amp; Advocacy</h4>
+      <p>Documenting and raising concerns around discrimination, statelessness, and protection; engaging with local and international institutions.</p>
+      <ul><li>Community consultations and listening sessions.</li><li>Statements, letters, and policy engagement.</li><li>Referrals to trusted legal and human rights partners.</li></ul></div>
+    <div class="card"><div class="icon">💼</div><h4>Economic Empowerment &amp; Development</h4>
+      <p>Supporting families through small business initiatives, savings groups, and employment connections to build long-term stability.</p>
+      <ul><li>Entrepreneurship and skills-training workshops.</li><li>Support for cooperatives and community projects.</li><li>Partnerships with NGOs and employers.</li></ul></div>
+    <div class="card"><div class="icon">🎭</div><h4>Cultural Preservation &amp; Community Life</h4>
+      <p>Celebrating Somali Bantu culture through language, music, oral history, and storytelling that connects elders and youth.</p>
+      <ul><li>Cultural festivals and heritage days.</li><li>Documentation of Maay and other languages, songs, and stories.</li><li>Programs that connect elders with youth and children.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="icon">🏛️</div><h4>Key Departments</h4>
+    <ul><li>Office of the President &amp; Vice-President</li><li>Secretariat / Office of the Secretary General</li>
+    <li>Spokesperson &amp; Public Relations Department</li><li>Women’s Affairs &amp; Gender Justice</li>
+    <li>Youth &amp; Sports Department</li><li>Humanitarian Affairs &amp; Disaster Response</li>
+    <li>Finance, Fundraising &amp; Development</li><li>Policy, Research &amp; Documentation</li></ul></div>
+</div></section>
+
+<section id="leadership" style="padding-top:8px"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ Leadership</div><h2>Council &amp; Executive Leadership</h2>
+  <p>The founding leadership team is composed of a President, Vice-President, Secretariat, and specialized directors working across multiple U.S. states and communities.</p></div>
+  <div class="leaders">
+      <div class="leader"><div class="role">President</div><div class="name">Abdihakin Abdirahman</div></div>
+      <div class="leader"><div class="role">Vice-President</div><div class="name">Jama Mohamed</div></div>
+      <div class="leader"><div class="role">Spokesperson</div><div class="name">Abdi Ali</div><div class="place">Washington (WA)</div></div>
+      <div class="leader"><div class="role">Assistant Spokesperson</div><div class="name">Abdinasser Omar</div><div class="place">Wisconsin (WI)</div></div>
+      <div class="leader"><div class="role">Secretary General</div><div class="name">Muna Muday</div><div class="place">Tennessee (TN)</div></div>
+      <div class="leader"><div class="role">Assistant Secretary General</div><div class="name">Osman Hassan</div><div class="place">Utah (UT)</div></div>
+      <div class="leader"><div class="role">Treasurer</div><div class="name">Batula Mohamed</div><div class="place">Oregon (OR)</div></div>
+      <div class="leader"><div class="role">Assistant Treasurer</div><div class="name">Adan Mohamed</div><div class="place">Massachusetts (MA)</div></div>
+      <div class="leader"><div class="role">Director of Fundraising</div><div class="name">Jibril Abdi</div><div class="place">Nebraska (NE)</div></div>
+      <div class="leader"><div class="role">Director of Global Affairs</div><div class="name">Masit Mohamed</div><div class="place">Ohio (OH)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Global Affairs</div><div class="name">Yakub Absuge</div><div class="place">Minnesota (MN)</div></div>
+      <div class="leader"><div class="role">Director of Youth</div><div class="name">Mohamed Siidi</div><div class="place">Kentucky (KY)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Youth</div><div class="name">Abdullahi Omar</div><div class="place">Arizona (AZ)</div></div>
+      <div class="leader"><div class="role">Director of Public Relations</div><div class="name">Qasim Sheikh Mohamed</div><div class="place">Ohio (OH)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Public Relations</div><div class="name">Mohamed Kerow</div><div class="place">Washington (WA)</div></div>
+      <div class="leader"><div class="role">Director of Women’s Affairs</div><div class="name">Amina Agoni</div><div class="place">Wisconsin (WI)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Women’s Affairs</div><div class="name">Mana Salat Hoko</div><div class="place">Kentucky (KY)</div></div>
+      <div class="leader"><div class="role">Director of Cultural Affairs</div><div class="name">Omar Masakira</div><div class="place">Colorado (CO)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Cultural Affairs</div><div class="name">Mohamed Omar</div><div class="place">Arizona (AZ)</div></div>
+      <div class="leader"><div class="role">Director of Audit</div><div class="name">Abdullahi Hassan</div><div class="place">Kentucky (KY)</div></div>
+      <div class="leader"><div class="role">Assistant Auditor</div><div class="name">Mohamed Ali</div><div class="place">Massachusetts (MA)</div></div>
+      <div class="leader"><div class="role">Director of Policy</div><div class="name">Said Abiyow</div><div class="place">California (CA)</div></div>
+      <div class="leader"><div class="role">Director of Humanitarian Affairs & Disaster Response</div><div class="name">Ali Moalim</div><div class="place">Massachusetts (MA)</div></div>
+      <div class="leader"><div class="role">Assistant Director of Humanitarian Affairs & Disaster Response</div><div class="name">Salima Ahmed</div><div class="place">Maine (ME)</div></div>
+  </div>
+  <img class="org-img" src="gsbc-org-structure.jpg" alt="GSBC organizational structure chart" loading="lazy" />
+  <p class="hint">Visual Organizational Structure — the official organizational chart of the Global Somali Bantu Council.</p>
+</div></section>
+
+<section id="regions" style="padding-top:8px"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ Regions</div><h2>Global Presence &amp; Chapters</h2>
+  <p>GSBC works through local councils, community-based organizations, and mosque committees in different regions of the world.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="icon">🌍</div><h4>Africa</h4>
+      <ul><li>Southern &amp; Central Somalia riverine communities.</li><li>Refugee camps in Kenya and neighboring countries.</li><li>Emerging community structures inside Somalia.</li></ul></div>
+    <div class="card"><div class="icon">🌎</div><h4>North America</h4>
+      <ul><li>United States: WA, MN, WI, KY, AZ, MA, OH, CO, NE, OR, CA, ME and more.</li><li>Canada: growing community networks and youth groups.</li></ul></div>
+    <div class="card"><div class="icon">🌏</div><h4>Europe &amp; Beyond</h4>
+      <ul><li>Emerging councils in European cities.</li><li>Partners and allies working with Somali Bantu refugees.</li></ul></div>
+  </div>
+  <p class="hint" style="margin-top:14px">If you represent a Somali Bantu organization, youth group, or council and would like to become an official chapter under GSBC, please contact the Secretariat using the form below.</p>
+</div></section>
+
+<section id="get-involved" style="padding-top:8px"><div class="container">
+  <div class="band">
+    <h2>★ Take Part in the Work</h2>
+    <p>Somali Bantu progress is a shared responsibility. Whether you are a community member, ally, religious leader, or partner organization, there is a place for you in this work.</p>
+    <ul>
+      <li>Register your local Somali Bantu council or CBO as a chapter.</li>
+      <li>Volunteer skills in translation, legal support, education, media, or organizing.</li>
+      <li>Partner with GSBC on humanitarian or development projects.</li>
+      <li>Support programs through in-kind contributions or funding.</li>
+    </ul>
+    <p>GSBC believes that every Somali Bantu community, ally, and partner has a role in building safer, stronger, and more connected futures for our people. Through coordination, advocacy, and partnership, we seek to bring together scattered efforts into a united movement grounded in dignity and mutual support.</p>
+    <div class="cta-row"><a class="btn btn-gold" href="#contact">Contact the Secretariat</a></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:8px"><div class="container">
+  <div class="section-head"><div class="eyebrow">★ Contact</div><h2>Contact &amp; Secretariat</h2>
+  <p>Use the form or contact details below to reach the Global Somali Bantu Council.</p></div>
+  <div class="contact-grid">
+    <div class="panel">
+      <form action="https://formspree.io/f/xzzwnvja" method="POST">
+        <label>Full name<input type="text" name="name" placeholder="Your name" required /></label>
+        <label>Email<input type="email" name="_replyto" placeholder="you@example.com" required /></label>
+        <label>Subject<input type="text" name="subject" placeholder="Membership, partnership, media, etc." required /></label>
+        <label>Message<textarea name="message" placeholder="Write your message here..." required></textarea></label>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Send Message</button>
+        <div class="hint">Your message will be sent securely to the GSBC Secretariat.</div>
+      </form>
     </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="hero-inner">
-        <!-- Left -->
-        <div>
-          <div class="hero-eyebrow">
-            <strong>Unity • Justice • Dignity</strong>
-            <span class="flags">
-              <img src="gsbc-flags.webp" alt="Flags of the United States and Somalia">
-            </span>
-          </div>
-
-          <div class="hero-logo-banner">
-            <img src="gsbc-header.jpg" alt="Global Somali Bantu Council header">
-          </div>
-
-          <h1 class="hero-title">Global Somali Bantu Council (GSBC)</h1>
-          <p class="hero-subtitle">
-            The official umbrella body for Somali Bantu communities worldwide.
-          </p>
-          <p class="hero-text">
-            GSBC connects Somali Bantu councils, elders, youth, and partners across continents to defend rights,
-            protect identity, and build a better future for our people in Somalia, in refugee camps, and in the diaspora.
-          </p>
-          <p class="hero-text-translation">
-            <strong>Af Maay / Af Soomaali:</strong>
-            Golaha Caalamiga ah ee reer Bantu Soomaalida waa hay’adda mideysa hoggaanka, culimada, dhalinyarada
-            iyo haweenka, si loo ilaaliyo karaamada iyo codka bulshada.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#get-involved" class="btn btn-primary">Join / Register a Council</a>
-            <a href="#leadership" class="btn btn-outline">View Leadership Structure</a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <div class="stat-number">20+</div>
-              <div class="stat-label">Countries represented</div>
-            </div>
-            <div class="stat">
-              <div class="stat-number">100K+</div>
-              <div class="stat-label">Community members reached</div>
-            </div>
-            <div class="stat">
-              <div class="stat-number">3</div>
-              <div class="stat-label">Core pillars: Advocacy • Development • Culture</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right -->
-        <aside class="hero-card">
-          <div class="hero-card-header">
-            <div class="hero-badge">Our Global Mandate</div>
-            <div class="hero-pill">Community-driven · Non-partisan</div>
-          </div>
-          <div class="org-chart-preview">
-            <h3>GSBC Organizational Structure</h3>
-            <p>
-              President, Vice-President, Secretariat, and specialized directors coordinating work across regions
-              and generations.
-            </p>
-          </div>
-          <ul class="hero-card-list">
-            <li><span class="hero-dot"></span><span>Neutral platform for coordination, advocacy, and partnership.</span></li>
-            <li><span class="hero-dot"></span><span>Rooted in Somali Bantu culture, faith, and community structures.</span></li>
-            <li><span class="hero-dot"></span><span>Serving communities in Somalia, refugee camps, and the diaspora.</span></li>
-          </ul>
-          <div class="hero-card-footer">
-            <span class="hero-label">Core pillars</span>
-            <span>Advocacy · Development · Culture</span>
-          </div>
-        </aside>
-      </div>
+    <div class="panel info">
+      <h4 style="margin:0 0 10px;color:var(--navy)">Secretariat – Main Office</h4>
+      <p><b>Global Somali Bantu Council (GSBC)</b><br/>
+      Main Office – Columbus, Ohio, USA<br/>
+      <b>Email:</b> <a href="mailto:globalsomalibantucouncil@gmail.com">globalsomalibantucouncil@gmail.com</a><br/>
+      <b>Phone / WhatsApp:</b> <a href="tel:+14146291963">+1 (414) 629-1963</a></p>
+      <div class="hint">For official letters, partnership proposals, and media inquiries, please include your full name, organization, and contact details. Messages will be directed to the appropriate member of the leadership team.</div>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <!-- About -->
-  <section id="about">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">About</div>
-          <h2 class="section-title">Who We Are &amp; Our Story</h2>
-          <p class="section-subtitle">
-            A non-partisan, community-rooted umbrella council bringing together Somali Bantu leaders from cities,
-            states, and countries around the world.
-          </p>
-        </div>
-
-        <div class="two-column">
-          <div>
-            <div class="card">
-              <h3 class="card-title">Who We Are</h3>
-              <p>
-                The Global Somali Bantu Council (GSBC) is a non-partisan, community-rooted umbrella council that brings
-                together Somali Bantu leaders from different cities, states, and countries.
-              </p>
-              <p>
-                We work with local organizations, mosques, youth groups, and elders’ committees to ensure Somali Bantu
-                voices are respected and represented in every space where decisions are made.
-              </p>
-            </div>
-            <div class="card" style="margin-top: 1rem;">
-              <h3 class="card-title">Waxaan uga jeednaa</h3>
-              <p>GSBC waa gole caalami ah oo mideeya hoggaanka reer Bantu Soomaalida. Ujeeddadeennu waa:</p>
-              <ul class="bullet-list">
-                <li>In la mideeyo codka iyo hoggaanka bulshada.</li>
-                <li>In la difaaco xuquuqda, karaamada, iyo badqabka bulshada meel kasta oo ay joogaan.</li>
-                <li>In dhalinyarada iyo haweenka loo abuuro fursado hoggaamineed iyo waxbarasho.</li>
-                <li>In la ilaaliyo luqadda, dhaqanka, iyo taariikhda reer Bantu.</li>
-              </ul>
-            </div>
-          </div>
-          <div>
-            <div class="card">
-              <h3 class="card-title">Our Story</h3>
-              <p>
-                Somali Bantu communities have a long history of resilience in the face of discrimination, conflict, and
-                displacement. From the river valleys of southern Somalia to refugee camps in Kenya and resettlement
-                cities around the world, our people have protected their culture, language, and faith.
-              </p>
-              <p>
-                GSBC was created when community leaders and activists recognized the need for a united global platform to
-                speak with one voice, coordinate efforts, and support each other across borders.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mission / Vision / Values -->
-  <section id="mission">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Mission, Vision &amp; Values</div>
-          <h2 class="section-title">Our Direction</h2>
-          <p class="section-subtitle">
-            GSBC is guided by a clear mission and a hopeful vision rooted in our culture, faith,
-            and shared struggle for justice and dignity.
-          </p>
-        </div>
-
-        <div class="two-column">
-          <div>
-            <div class="card">
-              <h3 class="card-title">Our Mission</h3>
-              <p>
-                To unite Somali Bantu communities globally, advocate for their rights, and build sustainable pathways to
-                education, economic opportunity, and meaningful participation in every society where we live.
-              </p>
-            </div>
-            <div class="card" style="margin-top: 1rem;">
-              <h3 class="card-title">Our Vision</h3>
-              <p>
-                A world where Somali Bantu people live in safety and prosperity, proudly visible, fully recognized as
-                equal citizens or residents, while preserving their culture, language, and identity.
-              </p>
-            </div>
-          </div>
-          <div>
-            <div class="card">
-              <div class="pill-row">
-                <span class="pill">Unity</span>
-                <span class="pill">Justice</span>
-                <span class="pill">Service</span>
-                <span class="pill">Accountability</span>
-                <span class="pill">Culture &amp; Faith</span>
-              </div>
-              <h3 class="card-title">Core Values</h3>
-              <div class="values-grid">
-                <div class="value-item">
-                  <strong>Unity</strong>
-                  We stand together across borders, clans, and generations.
-                </div>
-                <div class="value-item">
-                  <strong>Justice</strong>
-                  We speak clearly against racism, discrimination, and exploitation.
-                </div>
-                <div class="value-item">
-                  <strong>Service</strong>
-                  Leadership means humility and service to the people.
-                </div>
-                <div class="value-item">
-                  <strong>Accountability</strong>
-                  We strive for transparent, responsible governance and finances.
-                </div>
-                <div class="value-item">
-                  <strong>Culture &amp; Faith</strong>
-                  We honor our traditions and Islamic values while embracing positive change.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programs -->
-  <section id="programs">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Programs</div>
-          <h2 class="section-title">Programs &amp; Departments</h2>
-          <p class="section-subtitle">
-            GSBC organizes its work through key departments that respond to real needs identified by communities in
-            Somalia, refugee camps, and the diaspora.
-          </p>
-        </div>
-
-        <div class="programs-grid">
-          <div class="card program-card">
-            <h4>Education &amp; Youth</h4>
-            <h3>Education &amp; Youth Leadership</h3>
-            <p>
-              Supporting students and young leaders through mentorship, community schools, and connections to scholarships
-              and vocational training.
-            </p>
-            <ul>
-              <li>Youth leadership trainings and conferences.</li>
-              <li>Support for school enrollment, translation, and interpretation.</li>
-              <li>Partnerships with schools, colleges, and training centers.</li>
-            </ul>
-          </div>
-
-          <div class="card program-card">
-            <h4>Rights &amp; Policy</h4>
-            <h3>Human Rights &amp; Advocacy</h3>
-            <p>
-              Documenting and raising concerns around discrimination, statelessness, and protection; engaging with local
-              and international institutions.
-            </p>
-            <ul>
-              <li>Community consultations and listening sessions.</li>
-              <li>Statements, letters, and policy engagement.</li>
-              <li>Referrals to trusted legal and human rights partners.</li>
-            </ul>
-          </div>
-
-          <div class="card program-card">
-            <h4>Livelihoods</h4>
-            <h3>Economic Empowerment &amp; Development</h3>
-            <p>
-              Supporting families through small business initiatives, savings groups, and employment connections to build
-              long-term stability.
-            </p>
-            <ul>
-              <li>Entrepreneurship and skills-training workshops.</li>
-              <li>Support for cooperatives and community projects.</li>
-              <li>Partnerships with NGOs and employers.</li>
-            </ul>
-          </div>
-
-          <div class="card program-card">
-            <h4>Culture &amp; Identity</h4>
-            <h3>Cultural Preservation &amp; Community Life</h3>
-            <p>
-              Celebrating Somali Bantu culture through language, music, oral history, and storytelling that connects elders
-              and youth.
-            </p>
-            <ul>
-              <li>Cultural festivals and heritage days.</li>
-              <li>Documentation of Maay and other languages, songs, and stories.</li>
-              <li>Programs that connect elders with youth and children.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top: 1.5rem;">
-          <h3 class="card-title">Key Departments</h3>
-          <p>GSBC’s institutional work runs through:</p>
-          <ul class="bullet-list">
-            <li>Office of the President &amp; Vice-President</li>
-            <li>Secretariat / Office of the Secretary General</li>
-            <li>Spokesperson &amp; Public Relations Department</li>
-            <li>Women’s Affairs &amp; Gender Justice</li>
-            <li>Youth &amp; Sports Department</li>
-            <li>Humanitarian Affairs &amp; Disaster Response</li>
-            <li>Finance, Fundraising &amp; Development</li>
-            <li>Policy, Research &amp; Documentation</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Leadership -->
-  <section id="leadership">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Leadership</div>
-          <h2 class="section-title">Council &amp; Executive Leadership</h2>
-          <p class="section-subtitle">
-            The founding leadership team is composed of a President, Vice-President, Secretariat, and specialized directors
-            working across multiple U.S. states and communities.
-          </p>
-        </div>
-
-        <div class="card" style="margin-bottom: 1.5rem;">
-          <p><strong>Top Leadership:</strong> President <strong>Abdihakin Abdirahman</strong> and Vice-President
-            <strong>Jama Mohamed</strong> provide overall guidance and represent GSBC in national and international forums.</p>
-        </div>
-
-        <div class="leadership-grid">
-          <div class="leader-card">
-            <div class="leader-role">Spokesperson</div>
-            <div class="leader-name">Abdi Ali</div>
-            <div class="leader-location">Washington (WA)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Spokesperson</div>
-            <div class="leader-name">Abdinasser Omar</div>
-            <div class="leader-location">Wisconsin (WI)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Secretary General</div>
-            <div class="leader-name">Muna Muday</div>
-            <div class="leader-location">Tennessee (TN)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Secretary General</div>
-            <div class="leader-name">Osman Hassan</div>
-            <div class="leader-location">Utah (UT)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Treasurer</div>
-            <div class="leader-name">Batula Mohamed</div>
-            <div class="leader-location">Oregon (OR)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Treasurer</div>
-            <div class="leader-name">Adan Mohamed</div>
-            <div class="leader-location">Massachusetts (MA)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Fundraising</div>
-            <div class="leader-name">Jibril Abdi</div>
-            <div class="leader-location">Nebraska (NE)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Global Affairs</div>
-            <div class="leader-name">Masit Mohamed</div>
-            <div class="leader-location">Ohio (OH)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Global Affairs</div>
-            <div class="leader-name">Yakub Absuge</div>
-            <div class="leader-location">Minnesota (MN)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Youth</div>
-            <div class="leader-name">Mohamed Siidi</div>
-            <div class="leader-location">Kentucky (KY)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Youth</div>
-            <div class="leader-name">Abdullahi Omar</div>
-            <div class="leader-location">Arizona (AZ)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Public Relations</div>
-            <div class="leader-name">Qasim Sheikh Mohamed</div>
-            <div class="leader-location">Ohio (OH)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Public Relations</div>
-            <div class="leader-name">Mohamed Kerow</div>
-            <div class="leader-location">Washington (WA)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Women’s Affairs</div>
-            <div class="leader-name">Amina Agoni</div>
-            <div class="leader-location">Wisconsin (WI)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Women’s Affairs</div>
-            <div class="leader-name">Mana Salat Hoko</div>
-            <div class="leader-location">Kentucky (KY)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Cultural Affairs</div>
-            <div class="leader-name">Omar Masakira</div>
-            <div class="leader-location">Colorado (CO)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Cultural Affairs</div>
-            <div class="leader-name">Mohamed Omar</div>
-            <div class="leader-location">Arizona (AZ)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Audit</div>
-            <div class="leader-name">Abdullahi Hassan</div>
-            <div class="leader-location">Kentucky (KY)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Auditor</div>
-            <div class="leader-name">Mohamed Ali</div>
-            <div class="leader-location">Massachusetts (MA)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Policy</div>
-            <div class="leader-name">Said Abiyow</div>
-            <div class="leader-location">California (CA)</div>
-          </div>
-
-          <div class="leader-card">
-            <div class="leader-role">Director of Humanitarian Affairs &amp; Disaster Response</div>
-            <div class="leader-name">Ali Moalim</div>
-            <div class="leader-location">Massachusetts (MA)</div>
-          </div>
-          <div class="leader-card">
-            <div class="leader-role">Assistant Director of Humanitarian Affairs &amp; Disaster Response</div>
-            <div class="leader-name">Salima Ahmed</div>
-            <div class="leader-location">Maine (ME)</div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top: 1.6rem;">
-          <h3 class="card-title">Visual Organizational Structure</h3>
-          <p>
-            The official organizational chart of the Global Somali Bantu Council is shown below. This visual structure can
-            be updated as new departments and regional representatives are added.
-          </p>
-          <p style="margin-top: 0.5rem;">
-            <img src="gsbc-org-structure.jpg" alt="Global Somali Bantu Council organizational structure chart">
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Regions -->
-  <section id="regions">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Regions</div>
-          <h2 class="section-title">Global Presence &amp; Chapters</h2>
-          <p class="section-subtitle">
-            GSBC works through local councils, community-based organizations, and mosque committees in different regions
-            of the world.
-          </p>
-        </div>
-
-        <div class="regions-grid">
-          <div class="card regions-card">
-            <h3>Africa</h3>
-            <ul>
-              <li>Southern &amp; Central Somalia riverine communities.</li>
-              <li>Refugee camps in Kenya and neighboring countries.</li>
-              <li>Emerging community structures inside Somalia.</li>
-            </ul>
-          </div>
-
-          <div class="card regions-card">
-            <h3>North America</h3>
-            <ul>
-              <li><strong>United States:</strong> WA, MN, WI, KY, AZ, MA, OH, CO, NE, OR, CA, ME and more.</li>
-              <li><strong>Canada:</strong> Growing community networks and youth groups.</li>
-            </ul>
-          </div>
-
-          <div class="card regions-card">
-            <h3>Europe &amp; Beyond</h3>
-            <ul>
-              <li>Emerging councils in European cities.</li>
-              <li>Partners and allies working with Somali Bantu refugees.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top: 1.5rem;">
-          <p style="margin: 0; font-size: 0.9rem;">
-            If you represent a Somali Bantu organization, youth group, or council and would like to become an official
-            chapter under GSBC, please contact the Secretariat using the form below.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Get Involved -->
-  <section id="get-involved">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Get Involved</div>
-          <h2 class="section-title">Take Part in the Work</h2>
-          <p class="section-subtitle">
-            Somali Bantu progress is a shared responsibility. Whether you are a community member, ally, religious leader,
-            or partner organization, there is a place for you in this work.
-          </p>
-        </div>
-
-        <div class="involved-layout">
-          <div>
-            <div class="card">
-              <h3 class="card-title">Become a Member, Volunteer, or Partner</h3>
-              <p>
-                If you represent a community organization, council, mosque, youth or women’s group, you are invited to
-                connect with GSBC and join the global network.
-              </p>
-              <p><strong>Contact the Secretariat to:</strong></p>
-              <ul class="check-list">
-                <li>
-                  <div class="check-icon">✓</div>
-                  <span>Register your local Somali Bantu council or CBO as a chapter.</span>
-                </li>
-                <li>
-                  <div class="check-icon">✓</div>
-                  <span>Volunteer skills in translation, legal support, education, media, or organizing.</span>
-                </li>
-                <li>
-                  <div class="check-icon">✓</div>
-                  <span>Partner with GSBC on humanitarian or development projects.</span>
-                </li>
-                <li>
-                  <div class="check-icon">✓</div>
-                  <span>Support programs through in-kind contributions or funding.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div>
-            <div class="card">
-              <h3 class="card-title">Our Shared Responsibility</h3>
-              <p>
-                GSBC believes that every Somali Bantu community, ally, and partner has a role in building safer,
-                stronger, and more connected futures for our people.
-              </p>
-              <p>
-                Through coordination, advocacy, and partnership, we seek to bring together scattered efforts into a
-                united movement grounded in dignity and mutual support.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="container">
-      <div class="block">
-        <div class="section-header">
-          <div class="section-kicker">Contact</div>
-          <h2 class="section-title">Contact &amp; Secretariat</h2>
-          <p class="section-subtitle">
-            Use the form or contact details below to reach the Global Somali Bantu Council. This information reflects the
-            current main office and can be updated as needed.
-          </p>
-        </div>
-
-        <div class="contact-layout">
-          <div>
-            <div class="card">
-              <h3 class="card-title">Send a message</h3>
-              <form class="form-grid" action="https://formspree.io/f/xzzwnvja" method="POST">
-                <div>
-                  <label for="name">Full name</label>
-                  <input type="text" id="name" name="name" placeholder="Your name" required />
-                </div>
-
-                <div>
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="_replyto" placeholder="you@example.com" required />
-                </div>
-
-                <div>
-                  <label for="subject">Subject</label>
-                  <input type="text" id="subject" name="subject" placeholder="Membership, partnership, media, etc." required />
-                </div>
-
-                <div>
-                  <label for="message">Message</label>
-                  <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
-                </div>
-
-                <input type="hidden" name="_subject" value="New Contact Form Submission – GSBC Website">
-
-                <div>
-                  <button type="submit" class="btn btn-primary">Send</button>
-                  <p class="form-note">
-                    Your message will be sent securely to the GSBC Secretariat.
-                  </p>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <div>
-            <div class="card contact-card">
-              <h3 class="card-title">Secretariat – Main Office</h3>
-              <p><strong>Global Somali Bantu Council (GSBC)</strong></p>
-              <p>Main Office – Columbus, Ohio, USA</p>
-
-              <div class="contact-info">
-                <p><strong>Email:</strong> globalsomalibantucouncil@gmail.com</p>
-                <p><strong>Phone / WhatsApp:</strong> +1 (414) 629-1963</p>
-              </div>
-
-              <p style="margin-top: 0.7rem;">
-                For official letters, partnership proposals, and media inquiries, please include your full name,
-                organization, and contact details. Messages will be directed to the appropriate member of the leadership team.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div>© 2025 Global Somali Bantu Council (GSBC). All rights reserved.</div>
-        <div class="footer-domain">globalsomalibantucouncil.com</div>
-      </div>
-    </div>
-  </footer>
+<footer><div class="container footer-inner">
+  <div><div style="font-weight:1000;font-size:16px">★ Global Somali Bantu Council (GSBC)</div>
+  <div class="small">Unity • Justice • Dignity</div></div>
+  <div class="small"><a href="mailto:globalsomalibantucouncil@gmail.com">globalsomalibantucouncil@gmail.com</a><br/>
+  <a href="tel:+14146291963">+1 (414) 629-1963</a></div>
 </div>
-
+<div class="container copyright">© <span id="year"></span> Global Somali Bantu Council (GSBC). All rights reserved. • globalsomalibantucouncil.com</div>
+</footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const openBtn=document.getElementById("openMenu"),closeBtn=document.getElementById("closeMenu"),
+drawer=document.getElementById("drawer"),backdrop=document.getElementById("backdrop");
+function openDrawer(){drawer.classList.add("open");backdrop.classList.add("open");openBtn.setAttribute("aria-expanded","true");document.body.style.overflow="hidden"}
+function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("open");openBtn.setAttribute("aria-expanded","false");document.body.style.overflow=""}
+openBtn.addEventListener("click",openDrawer);closeBtn.addEventListener("click",closeDrawer);
+backdrop.addEventListener("click",closeDrawer);
+document.querySelectorAll(".close-on-click").forEach(a=>a.addEventListener("click",closeDrawer));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+</script>
 </body>
 </html>
