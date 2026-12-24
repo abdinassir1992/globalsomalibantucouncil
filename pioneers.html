@@ -44,7 +44,7 @@ footer{background:#0a1f44;color:#dbe4f2;text-align:center;padding:30px 18px}foot
 <footer>Global Somali Bantu Council • Unity • Justice • Dignity<br><a href="index.html">globalsomalibantucouncil.com</a></footer>
 <script>
 // Add pioneers here: {n:1,name:"Full Name",state:"WI"}
-const pioneers=[];
+const pioneers=[{n:1,name:"Eng. Abdinasser Omar",state:"Wisconsin"}];
 const grid=document.getElementById('grid');
 for(let i=1;i<=100;i++){const p=pioneers.find(x=>x.n===i);const d=document.createElement('div');d.className='card'+(p?' filled':'');
 d.innerHTML=p?`<div class="num">#${i}</div><div class="name">${p.name}</div><div class="state">${p.state}</div>`:`<div class="num">#${i}</div><div class="avail">Available<br>Become Pioneer #${i}</div>`;grid.appendChild(d)}
